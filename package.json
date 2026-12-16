@@ -1,6 +1,6 @@
 {
   "name": "axios-proxyhat",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Route axios requests through ProxyHat residential proxies — a preconfigured axios instance (or a ready-made https-proxy-agent) with rotating IPs, geo-targeting, and sticky sessions.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -55,7 +55,7 @@
     "proxyhat": "^0.2.0"
   },
   "peerDependencies": {
-    "axios": ">=1.0"
+    "axios": ">=1.0 <2"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
