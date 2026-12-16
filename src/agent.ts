@@ -1,6 +1,6 @@
 import { HttpsProxyAgent } from "https-proxy-agent";
 import { buildConnectionUrl, type ConnectionTargeting, type ProxyProtocol } from "proxyhat";
-import { resolveCredentials, type CredentialOptions } from "./resolve.js";
+import { assertCityHasRegion, resolveCredentials, type CredentialOptions } from "./resolve.js";
 
 /**
  * Options accepted by every helper here: credential fields (`apiKey` /
@@ -35,6 +35,7 @@ function pickTargeting(options: ProxyHatOptions): ConnectionTargeting {
  * (pass `protocol: "socks5"`), or any library that takes a proxy URL string.
  */
 export async function proxyHatProxyUrl(options: ProxyHatProxyUrlOptions = {}): Promise<string> {
+  assertCityHasRegion(options, "axios-proxyhat");
   const credentials = await resolveCredentials(options);
   return buildConnectionUrl({
     username: credentials.username,

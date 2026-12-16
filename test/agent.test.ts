@@ -53,12 +53,12 @@ describe("proxyHatProxyUrl", () => {
       ...creds,
       country: "us",
       region: "california",
-      city: "new york",
+      city: "los angeles",
       filter: "high",
     });
     expect(url).toContain("country-us");
     expect(url).toContain("region-california");
-    expect(url).toContain("city-new_york");
+    expect(url).toContain("city-los_angeles");
     expect(url).toContain("filter-high");
   });
 
@@ -99,5 +99,13 @@ describe("proxyHatAgent", () => {
     const agent = await proxyHatAgent({ ...creds, country: "us" } as Record<string, unknown>);
     expect(agent.proxy.protocol).toBe("http:");
     expect(agent.proxy.port).toBe("8080");
+  });
+});
+
+describe("city requires region", () => {
+  it("rejects a city without a region", async () => {
+    await expect(
+      proxyHatProxyUrl({ username: "u", password: "p", country: "us", city: "los_angeles" }),
+    ).rejects.toThrow(/requires `region`/);
   });
 });
