@@ -13,7 +13,7 @@ Route [axios](https://axios-http.com) requests through [ProxyHat](https://proxyh
 
 ## Why
 
-Scraping and API automation from datacenter IPs gets you blocked and rate-limited. This package plugs ProxyHat's residential IPs (50M+ across 148+ countries) into axios the right way: a proxy **agent** (via [`https-proxy-agent`](https://www.npmjs.com/package/https-proxy-agent)) with `proxy: false`. axios's built-in `proxy` option is [unreliable for HTTPS](https://github.com/axios/axios/issues/925) because it doesn't tunnel with `CONNECT`; an `HttpsProxyAgent` does, so HTTPS traffic is proxied end-to-end with the target's own TLS.
+Scraping and API automation from datacenter IPs gets you blocked and rate-limited. This package plugs ProxyHat's residential IPs (50M+ across 195+ countries) into axios the right way: a proxy **agent** (via [`https-proxy-agent`](https://www.npmjs.com/package/https-proxy-agent)) with `proxy: false`. axios's built-in `proxy` option is [unreliable for HTTPS](https://github.com/axios/axios/issues/925) because it doesn't tunnel with `CONNECT`; an `HttpsProxyAgent` does, so HTTPS traffic is proxied end-to-end with the target's own TLS.
 
 ## Install
 
@@ -21,7 +21,7 @@ Scraping and API automation from datacenter IPs gets you blocked and rate-limite
 npm install axios-proxyhat
 ```
 
-`axios` is a peer dependency — bring your own version (`>=1`).
+`axios` is a peer dependency — bring your own version (`>=1 <2`).
 
 ## Quick start
 
@@ -63,7 +63,7 @@ const client = await createProxyHatAxios({
   apiKey: process.env.PROXYHAT_API_KEY,
   country: "us",        // ISO code or "any" (default)
   region: "california",
-  city: "new_york",
+  city: "los_angeles",
   filter: "high",       // AI IP-quality tier
 });
 ```
@@ -140,6 +140,10 @@ take `proxyHatProxyUrl({ protocol: "socks5" })` and pair it with a socks agent
 (e.g. [`socks-proxy-agent`](https://www.npmjs.com/package/socks-proxy-agent)) —
 kept out of core to avoid an extra dependency.
 
+## Parallel use
+
+One session id per worker. A sticky agent pins **one** exit IP for every request it serves, and a single sticky session id saturates at roughly 4-5 parallel tunnels (the gateway then refuses connections). If you fan out more than that, create one client per worker (`createProxyHatAxios` mints its own session id each time), or stay rotating (the default) — the right choice for scraping and search at volume.
+
 ## How it works
 
 `createProxyHatAxios` resolves your gateway credentials once (via the official
@@ -148,6 +152,11 @@ kept out of core to avoid an extra dependency.
 an axios instance using that agent for both `httpAgent` and `httpsAgent` with
 `proxy: false`. Because the username is fixed per instance, a sticky session pins
 one IP while a rotating one lets the gateway hand out a fresh IP per connection.
+
+## More
+
+- Connection grammar and gateway reference: <https://docs.proxyhat.com/connecting>
+- Agent-oriented notes for this package: [AGENTS.md](./AGENTS.md)
 
 ## License
 
