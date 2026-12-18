@@ -13,7 +13,7 @@ Route [axios](https://axios-http.com) requests through [ProxyHat](https://proxyh
 
 ## Why
 
-Scraping and API automation from datacenter IPs gets you blocked and rate-limited. This package plugs ProxyHat's residential IPs (50M+ across 195+ countries) into axios the right way: a proxy **agent** (via [`https-proxy-agent`](https://www.npmjs.com/package/https-proxy-agent)) with `proxy: false`. axios's built-in `proxy` option is [unreliable for HTTPS](https://github.com/axios/axios/issues/925) because it doesn't tunnel with `CONNECT`; an `HttpsProxyAgent` does, so HTTPS traffic is proxied end-to-end with the target's own TLS.
+Scraping and API automation from datacenter IPs gets you blocked and rate-limited. This package plugs ProxyHat's residential IPs (50M+ across 150+ countries) into axios the right way: a proxy **agent** (via [`https-proxy-agent`](https://www.npmjs.com/package/https-proxy-agent)) with `proxy: false`. axios's built-in `proxy` option is [unreliable for HTTPS](https://github.com/axios/axios/issues/925) because it doesn't tunnel with `CONNECT`; an `HttpsProxyAgent` does, so HTTPS traffic is proxied end-to-end with the target's own TLS.
 
 ## Install
 
